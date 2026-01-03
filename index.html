@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blanca Salazar Inc. - Tax & Business Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      :root {
+        --primary-green: #0d4d2f;
+        --dark-green: #052b19;
+        --accent-gold: #ffd700;
+        --accent-gold-dark: #d4b200;
+        --text-white: #ffffff;
+        --text-off-white: #f0f0f0;
+        --card-bg: rgba(13, 77, 47, 0.85);
+        --coupon-bg: linear-gradient(135deg, #0d4d2f 0%, #1a5e3a 50%, #0d4d2f 100%);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: #052b19;
+        background-image: radial-gradient(circle at 50% 0%, #1a5e3a 0%, #052b19 80%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 20px;
+        color: var(--text-white);
+        line-height: 1.5;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 40px;
+        background: rgba(5, 43, 25, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #d4b200, #ffd700, #d4b200);
+        z-index: 10;
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 20px 25px;
+        width: 100%;
+        background: linear-gradient(to bottom, rgba(13, 77, 47, 0.4), transparent);
+      }
+
+      .logo-box {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ffd700, #d4b200);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 40px;
+        color: #052b19;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: linear-gradient(to right, #fff, #ffd700, #fff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        letter-spacing: 1px;
+      }
+
+      .coupon-wrapper {
+        width: 90%;
+        margin: 10px auto 30px;
+        position: relative;
+      }
+
+      .coupon-card {
+        background: linear-gradient(135deg, #0d4d2f 0%, #083822 100%);
+        border: 2px dashed #ffd700;
+        border-radius: 16px;
+        padding: 25px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        animation: pulse-border 2s infinite;
+      }
+
+      @keyframes pulse-border {
+        0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+      }
+
+      .coupon-badge {
+        position: absolute;
+        top: 15px;
+        right: -35px;
+        background: #d32f2f;
+        color: white;
+        padding: 5px 40px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        transform: rotate(45deg);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .coupon-icon {
+        font-size: 32px;
+        color: #ffd700;
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+      }
+
+      .coupon-title {
+        color: #ffd700;
+        font-weight: 800;
+        font-size: 18px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+      }
+
+      .coupon-offer {
+        font-size: 32px;
+        font-weight: 800;
+        color: white;
+        margin: 10px 0;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .coupon-offer span {
+        font-size: 16px;
+        font-weight: 500;
+        vertical-align: middle;
+      }
+
+      .coupon-code-box {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 215, 0, 0.5);
+        padding: 10px;
+        border-radius: 8px;
+        margin: 15px 0;
+        display: inline-block;
+        width: 100%;
+      }
+
+      .code-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.7);
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .coupon-code {
+        font-family: 'Courier New', monospace;
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffd700;
+        letter-spacing: 2px;
+      }
+
+      .coupon-expiry {
+        font-size: 12px;
+        color: #ffcccc;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .btn-save-coupon {
+        background: #ffd700;
+        color: #052b19;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.2s;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      .btn-save-coupon:active {
+        transform: scale(0.95);
+      }
+
+      .content-area {
+        width: 100%;
+        padding: 0 25px;
+      }
+
+      .btn-show-qr {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #ffd700 0%, #d4b200 100%);
+        color: #052b19;
+        border: none;
+        border-radius: 12px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.25);
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .btn-show-qr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+      }
+
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 35px;
+      }
+
+      .contact-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        border-radius: 12px;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        transition: all 0.2s;
+        cursor: pointer;
+        -webkit-tap-highlight-color: rgba(255, 215, 0, 0.3);
+      }
+
+      .contact-card:hover,
+      .contact-card:active {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 215, 0, 0.5);
+        transform: scale(0.98);
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 215, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: #ffd700;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .info-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .value {
+        font-size: 14px;
+        color: white;
+        font-weight: 500;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 20px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .section-header::before,
+      .section-header::after {
+        content: '';
+        height: 1px;
+        width: 30px;
+        background: rgba(255, 215, 0, 0.3);
+      }
+
+      .section-title {
+        color: #ffd700;
+        font-weight: 700;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 35px;
+      }
+
+      .service-item {
+        background: rgba(13, 77, 47, 0.6);
+        border: 1px solid rgba(255, 215, 0, 0.1);
+        padding: 15px 10px;
+        border-radius: 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.2s;
+      }
+
+      .service-item:hover {
+        background: rgba(13, 77, 47, 0.9);
+        border-color: rgba(255, 215, 0, 0.3);
+        transform: translateY(-3px);
+      }
+
+      .service-icon {
+        font-size: 20px;
+        color: #ffd700;
+      }
+
+      .service-name {
+        font-size: 11px;
+        font-weight: 600;
+        color: #f0f0f0;
+        line-height: 1.3;
+      }
+
+      .social-row {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .social-btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 215, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffd700;
+        text-decoration: none;
+        font-size: 20px;
+        transition: all 0.3s;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .social-btn:hover {
+        background: #ffd700;
+        color: #052b19;
+        transform: translateY(-3px);
+      }
+
+      .qr-section {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .qr-image {
+        width: 150px;
+        height: 150px;
+        border: 5px solid white;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      .qr-caption {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .actions-container {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-family: 'Montserrat', sans-serif;
+      }
+
+      .btn-primary {
+        background: #ffd700;
+        color: #052b19;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 1px solid #ffd700;
+        color: #ffd700;
+      }
+
+      footer {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        width: 100%;
+      }
+
+      .footer-badge {
+        display: inline-block;
+        background: rgba(255, 215, 0, 0.1);
+        color: #ffd700;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .footer-text {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(5, 12, 20, 0.98);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+      }
+
+      .modal.active {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 90%;
+        animation: scaleUp 0.3s ease;
+      }
+
+      .modal-qr {
+        width: 250px;
+        height: 250px;
+        margin-bottom: 20px;
+      }
+
+      .modal-title {
+        color: #052b19;
+        font-weight: 800;
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+
+      .modal-close {
+        margin-top: 20px;
+        background: transparent;
+        border: 2px solid #ffd700;
+        color: #ffd700;
+        padding: 10px 30px;
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes scaleUp {
+        from { transform: scale(0.8); }
+        to { transform: scale(1); }
+      }
+
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-thumb {
+        background: #ffd700;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo-box" style="background: transparent; padding: 0; border-radius: 0;">
+          <img src="https://www.genspark.ai/api/files/s/CnBMZVYp" alt="123 Tax Solutions Logo" style="width: 120px; height: auto; object-fit: contain;">
+        </div>
+        <h1>Blanca Salazar Inc.</h1>
+        <div class="subtitle">123 Tax Solutions - Tax Preparation Experts</div>
+      </header>
+
+      <div id="couponSection" class="coupon-wrapper">
+        <div class="coupon-card">
+          <div class="coupon-badge">LIMITED TIME</div>
+          <div class="coupon-icon"><i class="fa-solid fa-gift"></i></div>
+          <div class="coupon-title">Tax Season Special 2025</div>
+          <div class="coupon-offer">20% OFF <span>Tax Prep</span></div>
+          <div class="coupon-code-box">
+            <span class="code-label">Use Code:</span>
+            <div class="coupon-code">TAX2025</div>
+          </div>
+          <div class="coupon-expiry">Valid Until: April 15, 2025</div>
+          <button onclick="captureCoupon()" class="btn-save-coupon">
+            <i class="fa-solid fa-camera"></i> Save Coupon
+          </button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <button onclick="openModal()" class="btn-show-qr"><i class="fa-solid fa-qrcode"></i> Show My QR</button>
+
+        <div class="contact-list">
+          <div onclick="makeCall('19148047555')" class="contact-card">
+            <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-content">
+              <span class="label">Call Us</span>
+              <span class="value">(914) 804-7555</span>
+            </div>
+          </div>
+
+          <div onclick="sendEmail('info@123taxsolutions.com')" class="contact-card">
+            <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-content">
+              <span class="label">Email</span>
+              <span class="value">info@123taxsolutions.com</span>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=528+Main+Street+2+Front,+New+Rochelle,+NY+10801" target="_blank" class="contact-card">
+            <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-content">
+              <span class="label">Office</span>
+              <span class="value">528 Main St 2 Front, New Rochelle, NY</span>
+            </div>
+          </a>
+
+          <a href="https://www.facebook.com/BlancaSalazarInc/" target="_blank" class="contact-card">
+            <div class="icon-box"><i class="fa-solid fa-globe"></i></div>
+            <div class="info-content">
+              <span class="label">Facebook</span>
+              <span class="value">@BlancaSalazarInc</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-header">
+          <div class="section-title">Our Services</div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-item">
+            <i class="fa-solid fa-user-check service-icon"></i>
+            <span class="service-name">Individual<br>Tax Returns</span>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-building service-icon"></i>
+            <span class="service-name">Business<br>Tax Returns</span>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-file-signature service-icon"></i>
+            <span class="service-name">IRS Acceptance<br>Agent</span>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-coins service-icon"></i>
+            <span class="service-name">Tax<br>Planning</span>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-chart-line service-icon"></i>
+            <span class="service-name">Bookkeeping<br>Services</span>
+          </div>
+          <div class="service-item">
+            <i class="fa-solid fa-earth-americas service-icon"></i>
+            <span class="service-name">International<br>Taxpayers</span>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:info@123taxsolutions.com" class="social-btn"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+
+        <div class="qr-section">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://apolo189.github.io/blanca-tax/" alt="Card QR" class="qr-image">
+          <div class="qr-caption">Scan to Save Contact & Coupon</div>
+        </div>
+
+        <div class="actions-container">
+          <button onclick="downloadVCard()" class="btn btn-primary">
+            <i class="fa-solid fa-download"></i> Save Contact
+          </button>
+          <button onclick="shareCard()" class="btn btn-secondary"><i class="fa-solid fa-share-nodes"></i> Share</button>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-badge">IRS Registered</div>
+        <div class="footer-text">Serving East Coast - Maine through Florida</div>
+        <div class="footer-text">Available Year-Round</div>
+      </footer>
+    </div>
+
+    <div id="qrModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-title">SCAN ME</div>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://apolo189.github.io/blanca-tax/" alt="Large QR" class="modal-qr">
+        <div class="subtitle" style="color: #052b19; margin-bottom: 20px">Includes 20% OFF Coupon!</div>
+        <button onclick="closeModal()" class="modal-close">CLOSE</button>
+      </div>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+      function openModal() {
+        document.getElementById('qrModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        document.getElementById('qrModal').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      function downloadVCard() {
+        const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:Blanca Salazar Inc.
+ORG:123 Tax Solutions
+TITLE:Tax Preparation Experts
+TEL;TYPE=WORK,VOICE:(914) 804-7555
+EMAIL:info@123taxsolutions.com
+URL:http://www.123taxsolutions.com
+ADR;TYPE=WORK:;;528 Main Street 2 Front;New Rochelle;NY;10801;USA
+NOTE:TAX SEASON SPECIAL: 20% OFF Tax Preparation with code TAX2025. Valid until April 15, 2025.
+END:VCARD`;
+
+        const blob = new Blob([vCardData], { type: 'text/vcard' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = 'Blanca_Salazar_Tax_Coupon.vcf';
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      }
+
+      function shareCard() {
+        if (navigator.share) {
+          navigator.share({
+            title: 'Blanca Salazar Inc. - Tax Special',
+            text: 'Get 20% OFF Tax Preparation with Blanca Salazar Inc. Use code TAX2025!',
+            url: window.location.href,
+          }).catch(console.error);
+        } else {
+          alert('Link copied to clipboard!');
+          navigator.clipboard.writeText(window.location.href);
+        }
+      }
+
+      function captureCoupon() {
+        alert('To save the coupon: Take a screenshot of the coupon section!');
+      }
+
+      function makeCall(phoneNumber) {
+        window.location.href = 'tel:+' + phoneNumber;
+      }
+
+      function sendEmail(email) {
+        window.location.href = 'mailto:' + email;
+      }
+    </script>
+  </body>
+</html>
